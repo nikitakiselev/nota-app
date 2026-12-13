@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nota — голосовой ввод для macOS</title>
-<meta name="description" content="Nota 1.6 — голосовой ввод на Mac с GigaAM v4 и Whisper large-v3. Диктуйте на русском и английском прямо в активное окно. Обе модели работают офлайн." />
+<title>Nota — голосовой ввод и запись звонков для macOS</title>
+<meta name="description" content="Nota 1.7 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
 
 <link rel="icon" sizes="32x32" href="assets/icons/favicon-32.png?v=65f7ace6">
 <link rel="icon" sizes="16x16" href="assets/icons/favicon-16.png?v=0a0c1225">
 <link rel="apple-touch-icon" href="assets/icons/nota-64.png?v=dbec6a96">
-<meta property="og:title" content="Nota — голосовой ввод для macOS" />
-<meta property="og:description" content="Nota 1.6 — голосовой ввод на Mac с GigaAM v4 и Whisper large-v3. Диктуйте на русском и английском прямо в активное окно. Обе модели работают офлайн." />
+<meta property="og:title" content="Nota — голосовой ввод и запись звонков для macOS" />
+<meta property="og:description" content="Nota 1.7 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
 <meta property="og:image" content="assets/icons/nota-1024.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,14 +36,14 @@
     <div>
       <h1 class="words"><span>Зажмите</span><span>Говорите</span><span>Отпустите</span><span>Готово</span></h1>
       <div class="desc">
-        <p>Правый ⌘ — единственная клавиша, которую нужно запомнить. Nota — голосовой ввод для macOS.</p>
+        <p>Правый ⌘ — единственная клавиша, которую нужно запомнить. Nota — голосовой ввод и запись звонков для macOS.</p>
         <p>По-русски, с терминами, как привыкли. Аватар показывает, что слышит вас.</p>
         <p>GigaAM v4 и Whisper распознают речь на вашем Mac. Звук остаётся у вас.</p>
         <p>Текст уже в активном окне, а terraform не стал «реформой».</p>
       </div>
       <div class="prog"><i></i></div>
       <div class="hero-cta">
-        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota 1.6</a>
+        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota 1.7</a>
         <small>macOS 15 или новее, Apple Silicon</small>
       </div>
       <p class="hint">Крутите вниз — это и есть вся инструкция</p>
@@ -71,7 +71,7 @@
   <p class="lead">В «Настройках» откройте «Модель», выберите движок и нажмите «Загрузить». Когда модель будет готова, нажмите «Включить». Переключаться можно без перезапуска Nota.</p>
   <div class="engines">
     <article>
-      <p class="engine-meta">Новое в 1.6 · Core ML · 483 МБ</p>
+      <p class="engine-meta">Core ML · 483 МБ</p>
       <h3>GigaAM v4</h3>
       <p>Для быстрой диктовки на русском и английском. Язык определяется автоматически. Словарь исправляет готовый текст.</p>
       <p class="timing"><strong>25</strong> мс</p>
@@ -90,11 +90,11 @@
 <section class="sec" id="calls" aria-labelledby="calls-title"><div class="wrap">
   <div class="call-grid">
     <div>
-      <p class="call-label">Запись звонков <span>В разработке</span></p>
+      <p class="call-label">Запись звонков <span>Новое в 1.7</span></p>
       <h2 id="calls-title">О чём договорились на звонке?</h2>
       <p class="lead">Кто отправит макет и когда ждать правки? Смотрите в расшифровке. Не придётся одновременно вести конспект и участвовать в разговоре.</p>
       <div class="call-steps">
-        <p><strong>В начале звонка</strong> в Zoom, Telegram или браузере Nota предложит запись. Можно запустить её из меню или включить автозапись.</p>
+        <p><strong>В начале звонка</strong> в Zoom, Telegram или браузере Nota предложит запись. Запись можно начать и из меню. Автозапись по умолчанию выключена.</p>
         <p><strong>Во время разговора</strong> Nota показывает текст с отметками времени, выделяет ваши реплики и различает голоса собеседников.</p>
         <p><strong>После звонка</strong> можно подписать участников, прослушать запись, скопировать текст или экспортировать его в Markdown.</p>
       </div>
@@ -108,7 +108,7 @@
       <a href="assets/call-example.md?v=d719b849" download="nota-call.md">Скачать пример в Markdown <span aria-hidden="true">↓</span></a>
     </figure>
   </div>
-  <p class="call-note">Запись и расшифровка остаются на вашем Mac. Можно сохранять только текст. Nota захватывает микрофон и весь системный звук, включая другие приложения. Перед записью предупредите участников.</p>
+  <p class="call-note">Звук и расшифровка остаются на Mac. По умолчанию сохраняется и то и другое. Если нужен только текст, отключите хранение звука в «Настройки → Звонки». Nota захватывает микрофон и весь системный звук, включая другие приложения. Перед записью предупредите участников.</p>
 </div></section>
 
 <!-- ============ ПРИВАТНОСТЬ ============ -->
@@ -116,7 +116,7 @@
   <h2>Речь распознаётся на этом Mac. Точка.</h2>
   <p class="zero"><span id="zero">0</span><small>байт</small></p>
   <p class="zero-cap">вашей записи уходит в сеть</p>
-  <p class="lead">Обе модели работают без интернета. Сеть нужна только для загрузки выбранной модели. После этого можно диктовать даже в самолёте.</p>
+  <p class="lead">Обе модели работают без интернета. Сеть нужна только для загрузки моделей. После этого можно диктовать даже в самолёте.</p>
   <div class="three">
     <div><h3>Звук остаётся на Mac</h3><p>Nota обрабатывает запись на вашем компьютере. Аккаунт и ключи API не нужны.</p></div>
     <div><h3>История по желанию</h3><p>В истории можно найти и исправить последние фразы. Историю диктовок можно отключить в настройках.</p></div>
@@ -181,14 +181,14 @@ words:
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap" style="position:relative">
     <h2>Всё видно и проверяется на месте</h2>
-    <p class="lead">В Nota 1.6 отдельные диктовки разделяются пробелом после точки, вопросительного и восклицательного знаков или многоточия. По умолчанию настройка включена. Отключить её можно в разделе «Основные → Вставка». Нажмите на снимок, чтобы рассмотреть настройки.</p>
+    <p class="lead">На новой вкладке «Звонки» можно открыть расшифровку, подписать участников и настроить запись. Нажмите на снимок, чтобы рассмотреть настройки.</p>
     <div class="cols" id="cols">
-      <div><img src="assets/screenshots/settings-general@2x.png?v=de54f2c2" alt="Основные — автоопределение языка GigaAM v4 и пробел после предложения"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
-      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-general@2x.png?v=de54f2c2" alt="Основные — автоопределение языка GigaAM v4 и пробел после предложения"></div>
+      <div><img src="assets/screenshots/settings-general@2x.png?v=46e42228" alt="Основные настройки Nota 1.7 — микрофон, клавиша диктовки и вставка текста"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
+      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-calls@2x.png?v=3e52131c" alt="Звонки — параметры записи и пример расшифровки по участникам с отметками времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-general@2x.png?v=46e42228" alt="Основные настройки Nota 1.7 — микрофон, клавиша диктовки и вставка текста"></div>
       <div><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"></div>
     </div>
     <ul class="tabs-list">
-      <li><b>Основные</b> — клавиша, микрофон, вставка</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — выбор и загрузка движка</li>
+      <li><b>Основные</b> — клавиша, микрофон, вставка</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>Звонки</b> — запись и расшифровки</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — выбор и загрузка движка</li>
     </ul>
   </div>
 </section>
@@ -280,7 +280,7 @@ open /Applications/Nota.app</div>
     </div>
     <div>
       <p><b>Системные требования</b></p>
-      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>Около 1 ГБ на диске для одной модели</li><li>Около 2 ГБ для обеих с кэшем Core ML</li></ul>
+      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>Около 1 ГБ на диске для одной модели</li><li>Около 2 ГБ для обеих с кэшем Core ML</li><li>Для разделения голосов при первом звонке загрузится ещё около 235 МБ</li></ul>
       <p>Приложение бесплатное. Если оно вам пригодилось — <a href="https://pay.cloudtips.ru/p/e2a1bf31" target="_blank" rel="noopener">купите разработчику кофе</a>.</p>
     </div>
   </div>

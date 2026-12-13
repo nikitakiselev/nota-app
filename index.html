@@ -17,14 +17,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=836abe98" />
+<link rel="stylesheet" href="css/style.css?v=ce420f80" />
 </head>
 <body>
 
 <header class="top">
   <div class="logo"><img src="assets/icons/nota-64.png?v=dbec6a96" alt="">Nota</div>
   <nav aria-label="Разделы">
-    <button data-to="models">Модели</button><button data-to="privacy">Приватность</button><button data-to="dict">Словарь</button><button data-to="shots">Интерфейс</button><button data-to="avatar">Аватар</button><button data-to="stats">Статистика</button>
+    <button data-to="models">Модели</button><button data-to="calls">Звонки</button><button data-to="privacy">Приватность</button><button data-to="dict">Словарь</button><button data-to="shots">Интерфейс</button><button data-to="avatar">Аватар</button><button data-to="stats">Статистика</button>
   </nav>
   <a class="btn sm main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать</a>
 </header>
@@ -86,6 +86,31 @@
   <p class="benchmark">Время распознавания одной и той же записи длиной 13,34 с на Mac с M4 Pro и 24 ГБ памяти. Медиана трёх запусков после прогрева, без вставки текста. На других записях и компьютерах результаты могут отличаться.</p>
 </div></section>
 
+<!-- ============ ЗВОНКИ ============ -->
+<section class="sec" id="calls" aria-labelledby="calls-title"><div class="wrap">
+  <div class="call-grid">
+    <div>
+      <p class="call-label">Запись звонков <span>В разработке</span></p>
+      <h2 id="calls-title">О чём договорились на звонке?</h2>
+      <p class="lead">Кто отправит макет и когда ждать правки? Смотрите в расшифровке. Не придётся одновременно вести конспект и участвовать в разговоре.</p>
+      <div class="call-steps">
+        <p><strong>В начале звонка</strong> в Zoom, Telegram или браузере Nota предложит запись. Можно запустить её из меню или включить автозапись.</p>
+        <p><strong>Во время разговора</strong> Nota показывает текст с отметками времени, выделяет ваши реплики и различает голоса собеседников.</p>
+        <p><strong>После звонка</strong> можно подписать участников, прослушать запись, скопировать текст или экспортировать его в Markdown.</p>
+      </div>
+    </div>
+    <figure class="call-example">
+      <figcaption>Пример расшифровки</figcaption>
+      <div class="call-line"><p><b>Я</b> <span>00:02</span></p>Когда сможем показать макет клиенту?</div>
+      <div class="call-line"><p><b>Лена</b> <span>00:06</span></p>Я внесу правки и пришлю тебе ссылку сегодня до шести.</div>
+      <div class="call-line"><p><b>Миша</b> <span>00:12</span></p>Тогда я отправлю макет клиенту завтра утром.</div>
+      <div class="call-line"><p><b>Я</b> <span>00:17</span></p>Договорились. Поставлю встречу на пятницу.</div>
+      <a href="assets/call-example.md?v=d719b849" download="nota-call.md">Скачать пример в Markdown <span aria-hidden="true">↓</span></a>
+    </figure>
+  </div>
+  <p class="call-note">Запись и расшифровка остаются на вашем Mac. Можно сохранять только текст. Nota захватывает микрофон и весь системный звук, включая другие приложения. Перед записью предупредите участников.</p>
+</div></section>
+
 <!-- ============ ПРИВАТНОСТЬ ============ -->
 <section class="sec" id="privacy"><div class="wrap">
   <h2>Речь распознаётся на этом Mac. Точка.</h2>
@@ -94,7 +119,7 @@
   <p class="lead">Обе модели работают без интернета. Сеть нужна только для загрузки выбранной модели. После этого можно диктовать даже в самолёте.</p>
   <div class="three">
     <div><h3>Звук остаётся на Mac</h3><p>Nota обрабатывает запись на вашем компьютере. Аккаунт и ключи API не нужны.</p></div>
-    <div><h3>История по желанию</h3><p>В истории можно найти и исправить последние фразы. Сохранение текста отключается в настройках.</p></div>
+    <div><h3>История по желанию</h3><p>В истории можно найти и исправить последние фразы. Историю диктовок можно отключить в настройках.</p></div>
     <div><h3>Статистика без текста</h3><p>Для графиков Nota хранит на Mac только числа. Диагностический журнал тоже не содержит текста диктовок.</p></div>
   </div>
 </div></section>

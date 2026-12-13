@@ -111,9 +111,6 @@
   nameEl.innerHTML = nameEl.textContent.split(" ").map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
   var nameWords = $$("span", nameEl);
 
-  /* ---------- приватность: счётчик байтов ---------- */
-  var zero = $("#zero"), zeroBox = zero.parentNode;
-
   /* ---------- словарь, водопад, статистика ---------- */
   var cards = $$(".card"), colsBox = $("#cols"), cols = $$("#cols > div");
   var barsBox = $("#bars"), HEIGHTS = [38, 55, 47, 70, 62, 22, 18, 58, 74, 66, 91, 80, 30, 26];
@@ -125,9 +122,6 @@
     if (RM) return;
     var p = clamp((innerHeight * 0.9 - nameEl.getBoundingClientRect().top) / (innerHeight * 0.55), 0, 1);
     nameWords.forEach(function (w, i) { w.classList.toggle("lit", i < p * nameWords.length); });
-
-    var z = 1 - enter(zeroBox, 0.75);
-    zero.textContent = Math.round(1048576 * z * z * z).toLocaleString("ru-RU");
 
     cards.forEach(function (c, i) {
       var n = cards[i + 1]; if (!n) return;

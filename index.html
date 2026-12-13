@@ -4,27 +4,27 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nota — голосовой ввод для macOS</title>
-<meta name="description" content="Nota — менюбар-приложение для macOS: удержите правый ⌘, скажите — текст появится в активном окне. Распознавание целиком на вашем Mac, термины вроде gcloud и Terraform не искажаются." />
+<meta name="description" content="Nota 1.6 — голосовой ввод на Mac с GigaAM v4 и Whisper large-v3. Диктуйте на русском и английском прямо в активное окно. Обе модели работают офлайн." />
 
 <link rel="icon" sizes="32x32" href="assets/icons/favicon-32.png?v=65f7ace6">
 <link rel="icon" sizes="16x16" href="assets/icons/favicon-16.png?v=0a0c1225">
 <link rel="apple-touch-icon" href="assets/icons/nota-64.png?v=dbec6a96">
 <meta property="og:title" content="Nota — голосовой ввод для macOS" />
-<meta property="og:description" content="Локальное распознавание речи для macOS: удержите правый ⌘, скажите — текст появится в активном окне. Ни один звук не покидает ваш Mac." />
+<meta property="og:description" content="Nota 1.6 — голосовой ввод на Mac с GigaAM v4 и Whisper large-v3. Диктуйте на русском и английском прямо в активное окно. Обе модели работают офлайн." />
 <meta property="og:image" content="assets/icons/nota-1024.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=74a2e072" />
+<link rel="stylesheet" href="css/style.css?v=836abe98" />
 </head>
 <body>
 
 <header class="top">
   <div class="logo"><img src="assets/icons/nota-64.png?v=dbec6a96" alt="">Nota</div>
   <nav aria-label="Разделы">
-    <button data-to="privacy">Приватность</button><button data-to="dict">Словарь</button><button data-to="shots">Интерфейс</button><button data-to="avatar">Аватар</button><button data-to="stats">Статистика</button>
+    <button data-to="models">Модели</button><button data-to="privacy">Приватность</button><button data-to="dict">Словарь</button><button data-to="shots">Интерфейс</button><button data-to="avatar">Аватар</button><button data-to="stats">Статистика</button>
   </nav>
   <a class="btn sm main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать</a>
 </header>
@@ -38,12 +38,12 @@
       <div class="desc">
         <p>Правый ⌘ — единственная клавиша, которую нужно запомнить. Nota — голосовой ввод для macOS.</p>
         <p>По-русски, с терминами, как привыкли. Аватар показывает, что слышит вас.</p>
-        <p>Распознавание идёт на вашем Mac. В сеть не уходит ни один звук.</p>
+        <p>GigaAM v4 и Whisper распознают речь на вашем Mac. Звук остаётся у вас.</p>
         <p>Текст уже в активном окне, а terraform не стал «реформой».</p>
       </div>
       <div class="prog"><i></i></div>
       <div class="hero-cta">
-        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать бесплатно</a>
+        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota 1.6</a>
         <small>macOS 15 или новее, Apple Silicon</small>
       </div>
       <p class="hint">Крутите вниз — это и есть вся инструкция</p>
@@ -66,17 +66,36 @@
   </div>
 </div></section>
 
+<section class="sec" id="models"><div class="wrap">
+  <h2>Две модели на выбор</h2>
+  <p class="lead">В «Настройках» откройте «Модель», выберите движок и нажмите «Загрузить». Когда модель будет готова, нажмите «Включить». Переключаться можно без перезапуска Nota.</p>
+  <div class="engines">
+    <article>
+      <p class="engine-meta">Новое в 1.6 · Core ML · 483 МБ</p>
+      <h3>GigaAM v4</h3>
+      <p>Для быстрой диктовки на русском и английском. Язык определяется автоматически. Словарь исправляет готовый текст.</p>
+      <p class="timing"><strong>25</strong> мс</p>
+    </article>
+    <article>
+      <p class="engine-meta">По умолчанию · Metal · 1,08 ГБ</p>
+      <h3>Whisper <span style="white-space:nowrap">large-v3</span></h3>
+      <p>Для фраз с названиями сервисов и команд. Можно выбрать язык и заранее подсказать модели, как писать термины из словаря.</p>
+      <p class="timing"><strong>1 062</strong> мс</p>
+    </article>
+  </div>
+  <p class="benchmark">Время распознавания одной и той же записи длиной 13,34 с на Mac с M4 Pro и 24 ГБ памяти. Медиана трёх запусков после прогрева, без вставки текста. На других записях и компьютерах результаты могут отличаться.</p>
+</div></section>
+
 <!-- ============ ПРИВАТНОСТЬ ============ -->
 <section class="sec" id="privacy"><div class="wrap">
   <h2>Речь распознаётся на этом Mac. Точка.</h2>
   <p class="zero"><span id="zero">0</span><small>байт</small></p>
-  <p class="zero-cap">уходит в сеть, пока вы диктуете</p>
-  <p class="lead">Сеть используется один раз — чтобы скачать веса модели при установке. После этого Nota может работать в самолёте: whisper.cpp и Metal делают всё распознавание локально, без серверов и без API-ключей.</p>
-  <p class="lead">Даже на самом Mac текст остаётся только там, где вы разрешили: историю последних фраз и диагностический лог можно выключить в настройках — и тогда ваши диктовки не остаются на диске вовсе.</p>
+  <p class="zero-cap">вашей записи уходит в сеть</p>
+  <p class="lead">Обе модели работают без интернета. Сеть нужна только для загрузки выбранной модели. После этого можно диктовать даже в самолёте.</p>
   <div class="three">
-    <div><h3>Распознавание — офлайн</h3><p>Модель ggml large-v3 (q5_0, ~1&nbsp;ГБ) загружается в память и работает через Metal на Apple Silicon. Запись целиком остаётся в процессе приложения.</p></div>
-    <div><h3>Сеть — только один раз</h3><p>Единственный сетевой обмен за всё время использования — разовая загрузка весов модели при установке. Дальше приложению сеть не нужна.</p></div>
-    <div><h3>Без исключений</h3><p>Ни аккаунта, ни API-ключей. Текст диктовок не уходит с Mac ни при каких настройках, а статистика хранит только числа — и тоже лежит здесь.</p></div>
+    <div><h3>Звук остаётся на Mac</h3><p>Nota обрабатывает запись на вашем компьютере. Аккаунт и ключи API не нужны.</p></div>
+    <div><h3>История по желанию</h3><p>В истории можно найти и исправить последние фразы. Сохранение текста отключается в настройках.</p></div>
+    <div><h3>Статистика без текста</h3><p>Для графиков Nota хранит на Mac только числа. Диагностический журнал тоже не содержит текста диктовок.</p></div>
   </div>
 </div></section>
 
@@ -90,7 +109,7 @@
         <p>Whisper учился на видео с субтитрами, а там на тишине идут финальные титры. Поэтому на записи без голоса он не молчит, а выдумывает фразу.</p>
         <p>Громкий шум — и в ваше окно попала бы дата, которой никто не называл.</p>
         <p>Фоновая музыка без слов — и вот оно, знаменитое «Продолжение следует...».</p>
-        <p>Поэтому запись сначала слушает Silero VAD — компактная нейросеть, отличающая голос от всего остального. Голоса нет — whisper не запускается.</p>
+        <p>Поэтому запись сначала слушает Silero VAD — компактная нейросеть, отличающая голос от всего остального. Голоса нет — ни один движок не запускается.</p>
       </div>
       <div class="prog"><i></i></div>
     </div>
@@ -108,19 +127,20 @@
 <!-- ============ СЛОВАРЬ: стопка карточек ============ -->
 <section class="sec" id="dict" style="padding-top:0"><div class="wrap">
   <h2>Слово пишется в словарь один раз — остальное Nota делает сама</h2>
-  <p class="lead">Один словарь: слово — так, как оно должно писаться, а в скобках, если нужно, — во что его превращает модель. Из этого собираются три защиты.</p>
+  <p class="lead">Один словарь для обеих моделей. Укажите правильное написание и добавьте варианты, которые слышит Nota. Например, «бигквери» превратится в BigQuery.</p>
   <div class="yaml"><i># dictionary.yaml</i>
 words:
+  - BigQuery: <b>[бигквери, биг квери]</b>
   - terraform
   - Caddy: <b>[кадди]</b>
   - Claude Code: <b>[код-код, клад код, плот кода]</b></div>
   <div class="stack">
     <div class="card" style="--i:0;background:var(--f-violet)">
-      <div><p class="when">До распознавания</p><h3>Подсказка декодеру</h3><p>Слова словаря уходят в whisper ещё до начала записи и заранее сдвигают вероятности в их пользу — модель пишет их правильно сама.</p></div>
+      <div><p class="when">До распознавания · Whisper</p><h3>Подсказка модели</h3><p>Whisper получает список слов перед распознаванием. Так ему проще отличить название инструмента от похожего русского слова.</p></div>
       <div class="ex"><s>реформ</s><br><b>terraform</b></div>
     </div>
     <div class="card" style="--i:1;background:var(--f-mint)">
-      <div><p class="when">После распознавания</p><h3>Варианты и регистр</h3><p>Если модель всё же услышала по-своему, вариант из скобок заменяется словом — только целым словом. Латинское слово всегда пишется как в словаре.</p></div>
+      <div><p class="when">После распознавания · обе модели</p><h3>Варианты и регистр</h3><p>Если модель всё же услышала по-своему, вариант из скобок заменяется словом — только целым словом. Латинское слово всегда пишется как в словаре.</p></div>
       <div class="ex"><s>клад код</s><br><b>Claude Code</b></div>
     </div>
     <div class="card" style="--i:2;background:var(--f-amber)">
@@ -136,14 +156,14 @@ words:
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap" style="position:relative">
     <h2>Всё видно и проверяется на месте</h2>
-    <p class="lead">Пять вкладок настроек. Каждое слово словаря проверяется на живом тексте прямо в окне. Нажмите на снимок, чтобы открыть его крупно.</p>
+    <p class="lead">В Nota 1.6 отдельные диктовки разделяются пробелом после точки, вопросительного и восклицательного знаков или многоточия. По умолчанию настройка включена. Отключить её можно в разделе «Основные → Вставка». Нажмите на снимок, чтобы рассмотреть настройки.</p>
     <div class="cols" id="cols">
-      <div><img src="assets/screenshots/settings-general@2x.png?v=b8d8df3d" alt="Основные — клавиша, язык, аватар, детектор речи"><img src="assets/screenshots/settings-dictionary@2x.png?v=97fff259" alt="Словарь — слова и во что их превращает модель"><img src="assets/screenshots/settings-model@2x.png?v=ff684fce" alt="Модель — расположение и состояние весов"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
-      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-general@2x.png?v=b8d8df3d" alt="Основные — клавиша, язык, аватар, детектор речи"></div>
-      <div><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-dictionary@2x.png?v=97fff259" alt="Словарь — слова и во что их превращает модель"><img src="assets/screenshots/settings-model@2x.png?v=ff684fce" alt="Модель — расположение и состояние весов"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"></div>
+      <div><img src="assets/screenshots/settings-general@2x.png?v=de54f2c2" alt="Основные — автоопределение языка GigaAM v4 и пробел после предложения"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
+      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-general@2x.png?v=de54f2c2" alt="Основные — автоопределение языка GigaAM v4 и пробел после предложения"></div>
+      <div><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"></div>
     </div>
     <ul class="tabs-list">
-      <li><b>Основные</b> — клавиша, микрофон, аватар</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — где лежат веса</li>
+      <li><b>Основные</b> — клавиша, микрофон, вставка</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — выбор и загрузка движка</li>
     </ul>
   </div>
 </section>
@@ -209,7 +229,7 @@ words:
       <div><p>темп речи</p><p><b data-n="128">128</b><span>слов/мин</span></p></div>
       <div><p>серия дней</p><p><b data-n="12">12</b><span>подряд</span></p></div>
       <div><p>сэкономлено</p><p><b data-n="3.4">3.4</b><span>ч/нед</span></p></div>
-      <div><p>распознавание</p><p><b data-n="1.5">1.5</b><span>с в среднем</span></p></div>
+      <div><p>распознавание · пример</p><p><b data-n="1.5">1.5</b><span>с в среднем</span></p></div>
     </div>
   </div>
 </div></section>
@@ -224,25 +244,25 @@ unzip -q /tmp/Nota.zip -d /Applications
 open /Applications/Nota.app</div>
   <div class="get-row">
     <button class="btn light" id="copy">Скопировать команду</button>
-    <a class="btn ghost" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota.zip</a>
+    <a class="btn ghost" href="https://github.com/nikitakiselev/nota-app/releases/latest/download/Nota.zip">Скачать Nota.zip</a>
     <a class="btn ghost" href="https://pay.cloudtips.ru/p/e2a1bf31" target="_blank" rel="noopener">Купить разработчику кофе</a>
   </div>
   <div class="foot">
     <div>
       <p><b>Nota</b></p>
-      <p style="margin-top:10px">Собрано на whisper.cpp. Работает без сети, кроме одной загрузки весов модели при установке.</p>
+      <p style="margin-top:10px">Whisper large-v3 и GigaAM v4 работают локально. Интернет нужен только для загрузки моделей.</p>
       <p style="margin-top:10px">Никита Киселев, <a href="mailto:kiselev2008@gmail.com">kiselev2008@gmail.com</a></p>
     </div>
     <div>
       <p><b>Системные требования</b></p>
-      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>~1 ГБ на диске под модель</li><li>~1.5 ГБ ОЗУ, пока приложение запущено</li></ul>
+      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>Около 1 ГБ на диске для одной модели</li><li>Около 2 ГБ для обеих с кэшем Core ML</li></ul>
       <p>Приложение бесплатное. Если оно вам пригодилось — <a href="https://pay.cloudtips.ru/p/e2a1bf31" target="_blank" rel="noopener">купите разработчику кофе</a>.</p>
     </div>
   </div>
-  <div class="fine"><span>© 2026 Nota. Личный проект, распространяется как есть.</span><span>whisper.cpp, Swift 6.2, без сборщиков</span></div>
+  <div class="fine"><span>© 2026 Nota. Личный проект, распространяется как есть.</span><span>Swift 6.2 · whisper.cpp · Core ML</span></div>
 </div></footer>
 
 <script src="js/avatar.js?v=95da4591"></script>
-<script src="js/main.js?v=0c6fe46a"></script>
+<script src="js/main.js?v=8b4f697d"></script>
 </body>
 </html>

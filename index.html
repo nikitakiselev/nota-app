@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nota — голосовой ввод и запись звонков для macOS</title>
-<meta name="description" content="Nota 1.7.1 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
+<meta name="description" content="Nota 1.8.0 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. TinyASR, GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
 
 <link rel="icon" sizes="32x32" href="assets/icons/favicon-32.png?v=65f7ace6">
 <link rel="icon" sizes="16x16" href="assets/icons/favicon-16.png?v=0a0c1225">
 <link rel="apple-touch-icon" href="assets/icons/nota-64.png?v=dbec6a96">
 <meta property="og:title" content="Nota — голосовой ввод и запись звонков для macOS" />
-<meta property="og:description" content="Nota 1.7.1 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
+<meta property="og:description" content="Nota 1.8.0 для Mac. Диктуйте текст и записывайте звонки с расшифровкой по участникам. TinyASR, GigaAM v4 и Whisper large-v3 обрабатывают речь на вашем Mac." />
 <meta property="og:image" content="assets/icons/nota-1024.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css?v=ce420f80" />
+<link rel="stylesheet" href="css/style.css?v=0a3e5aad" />
 </head>
 <body>
 
@@ -38,12 +38,12 @@
       <div class="desc">
         <p>Правый ⌘ — единственная клавиша, которую нужно запомнить. Nota — голосовой ввод и запись звонков для macOS.</p>
         <p>По-русски, с терминами, как привыкли. Аватар показывает, что слышит вас.</p>
-        <p>GigaAM v4 и Whisper распознают речь на вашем Mac. Звук остаётся у вас.</p>
+        <p>Встроенный TinyASR распознаёт речь прямо на Mac. Звук остаётся у вас.</p>
         <p>Текст уже в активном окне, а terraform не стал «реформой».</p>
       </div>
       <div class="prog"><i></i></div>
       <div class="hero-cta">
-        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota 1.7.1</a>
+        <a class="btn main" href="https://github.com/nikitakiselev/nota-app/releases/latest">Скачать Nota 1.8.0</a>
         <small>macOS 15 или новее, Apple Silicon</small>
       </div>
       <p class="hint">Крутите вниз — это и есть вся инструкция</p>
@@ -67,9 +67,15 @@
 </div></section>
 
 <section class="sec" id="models"><div class="wrap">
-  <h2>Две модели на выбор</h2>
-  <p class="lead">В «Настройках» откройте «Модель», выберите движок и нажмите «Загрузить». Когда модель будет готова, нажмите «Включить». Переключаться можно без перезапуска Nota.</p>
+  <h2>Три модели на выбор</h2>
+  <p class="lead">Начните диктовать сразу с TinyASR. Для перехода на другую модель откройте «Настройки → Модель». Если её ещё нет на Mac, нажмите «Загрузить», затем «Включить». Перезапускать Nota не нужно.</p>
   <div class="engines">
+    <article>
+      <p class="engine-meta">Встроена · Новое в 1.8</p>
+      <h3>TinyASR</h3>
+      <p>Для диктовки без дополнительных загрузок. В «Основных» выберите русский, английский или украинский язык. По умолчанию выбран русский.</p>
+      <p class="timing"><strong>83</strong> мс</p>
+    </article>
     <article>
       <p class="engine-meta">Core ML · 483 МБ</p>
       <h3>GigaAM v4</h3>
@@ -80,7 +86,7 @@
       <p class="engine-meta">По умолчанию · Metal · 1,08 ГБ</p>
       <h3>Whisper <span style="white-space:nowrap">large-v3</span></h3>
       <p>Для фраз с названиями сервисов и команд. Можно выбрать язык и заранее подсказать модели, как писать термины из словаря.</p>
-      <p class="timing"><strong>1 062</strong> мс</p>
+      <p class="timing"><strong>1 035</strong> мс</p>
     </article>
   </div>
   <p class="benchmark">Время распознавания одной и той же записи длиной 13,34 с на Mac с M4 Pro и 24 ГБ памяти. Медиана трёх запусков после прогрева, без вставки текста. На других записях и компьютерах результаты могут отличаться.</p>
@@ -90,7 +96,7 @@
 <section class="sec" id="calls" aria-labelledby="calls-title"><div class="wrap">
   <div class="call-grid">
     <div>
-      <p class="call-label">Запись звонков <span>Новое в 1.7</span></p>
+      <p class="call-label">Запись звонков <span>С версии 1.7</span></p>
       <h2 id="calls-title">О чём договорились на звонке?</h2>
       <p class="lead">Кто отправит макет и когда ждать правки? Смотрите в расшифровке. Не придётся одновременно вести конспект и участвовать в разговоре.</p>
       <div class="call-steps">
@@ -152,7 +158,7 @@
 <!-- ============ СЛОВАРЬ: стопка карточек ============ -->
 <section class="sec" id="dict" style="padding-top:0"><div class="wrap">
   <h2>Слово пишется в словарь один раз — остальное Nota делает сама</h2>
-  <p class="lead">Один словарь для обеих моделей. Укажите правильное написание и добавьте варианты, которые слышит Nota. Например, «бигквери» превратится в BigQuery.</p>
+  <p class="lead">Один словарь для всех трёх моделей. Укажите правильное написание и добавьте варианты, которые слышит Nota. Например, «бигквери» превратится в BigQuery.</p>
   <div class="yaml"><i># dictionary.yaml</i>
 words:
   - BigQuery: <b>[бигквери, биг квери]</b>
@@ -161,11 +167,11 @@ words:
   - Claude Code: <b>[код-код, клад код, плот кода]</b></div>
   <div class="stack">
     <div class="card" style="--i:0;background:var(--f-violet)">
-      <div><p class="when">До распознавания · Whisper</p><h3>Подсказка модели</h3><p>Whisper получает список слов перед распознаванием. Так ему проще отличить название инструмента от похожего русского слова.</p></div>
+      <div><p class="when">До распознавания · Whisper и TinyASR</p><h3>Подсказка модели</h3><p>Whisper и TinyASR получают подсказки из словаря. Так им проще отличить название инструмента от похожего русского слова.</p></div>
       <div class="ex"><s>реформ</s><br><b>terraform</b></div>
     </div>
     <div class="card" style="--i:1;background:var(--f-mint)">
-      <div><p class="when">После распознавания · обе модели</p><h3>Варианты и регистр</h3><p>Если модель всё же услышала по-своему, вариант из скобок заменяется словом — только целым словом. Латинское слово всегда пишется как в словаре.</p></div>
+      <div><p class="when">После распознавания · все три модели</p><h3>Варианты и регистр</h3><p>Если модель всё же услышала по-своему, вариант из скобок заменяется словом — только целым словом. Латинское слово всегда пишется как в словаре.</p></div>
       <div class="ex"><s>клад код</s><br><b>Claude Code</b></div>
     </div>
     <div class="card" style="--i:2;background:var(--f-amber)">
@@ -181,14 +187,14 @@ words:
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap" style="position:relative">
     <h2>Всё видно и проверяется на месте</h2>
-    <p class="lead">На новой вкладке «Звонки» можно открыть расшифровку, подписать участников и настроить запись. Нажмите на снимок, чтобы рассмотреть настройки.</p>
+    <p class="lead">Здесь можно посмотреть расшифровку звонка, исправить последнюю диктовку и узнать, сколько времени вы сэкономили. Нажмите на снимок, чтобы рассмотреть детали.</p>
     <div class="cols" id="cols">
-      <div><img src="assets/screenshots/settings-general@2x.png?v=d9a87d17" alt="Основные настройки Nota 1.7.1 — микрофон, клавиша диктовки и вставка текста"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
-      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-calls@2x.png?v=3e52131c" alt="Звонки — параметры записи и пример расшифровки по участникам с отметками времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-general@2x.png?v=d9a87d17" alt="Основные настройки Nota 1.7.1 — микрофон, клавиша диктовки и вставка текста"></div>
-      <div><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-dictionary@2x.png?v=2c4e33fb" alt="Словарь — исправления GigaAM v4 для BigQuery и terraform"><img src="assets/screenshots/settings-model@2x.png?v=23806cd4" alt="Модель — выбран GigaAM v4, размер и расположение весов"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"></div>
+      <div><img src="assets/screenshots/settings-calls@2x.png?v=3e52131c" alt="Звонки — параметры записи и пример расшифровки по участникам с отметками времени"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"></div>
+      <div><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-calls@2x.png?v=3e52131c" alt="Звонки — параметры записи и пример расшифровки по участникам с отметками времени"><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"></div>
+      <div><img src="assets/screenshots/settings-rules@2x.png?v=8f03ea82" alt="Регулярные выражения — для того, что словом не выразить"><img src="assets/screenshots/settings-calls@2x.png?v=3e52131c" alt="Звонки — параметры записи и пример расшифровки по участникам с отметками времени"><img src="assets/screenshots/settings-history@2x.png?v=ebd38640" alt="История — последние фразы, правка учит словарь"><img src="assets/screenshots/settings-stats@2x.png?v=212ee11c" alt="Статистика — слова, темп речи, экономия времени"></div>
     </div>
     <ul class="tabs-list">
-      <li><b>Основные</b> — клавиша, микрофон, вставка</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>Звонки</b> — запись и расшифровки</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — выбор и загрузка движка</li>
+      <li><b>Основные</b> — клавиша, микрофон, язык, вставка</li><li><b>Словарь</b> — слова и регулярные выражения</li><li><b>Звонки</b> — запись и расшифровки</li><li><b>История</b> — правка учит словарь</li><li><b>Статистика</b> — слова, темп, экономия</li><li><b>Модель</b> — включение TinyASR или загрузка других моделей</li>
     </ul>
   </div>
 </section>
@@ -276,16 +282,16 @@ open /Applications/Nota.app</div>
   <div class="foot">
     <div>
       <p><b>Nota</b></p>
-      <p style="margin-top:10px">Whisper large-v3 и GigaAM v4 работают локально. Интернет нужен только для загрузки моделей.</p>
+      <p style="margin-top:10px">Все три модели работают локально. С TinyASR можно диктовать сразу после установки, даже без интернета.</p>
       <p style="margin-top:10px">Никита Киселев, <a href="mailto:kiselev2008@gmail.com">kiselev2008@gmail.com</a></p>
     </div>
     <div>
       <p><b>Системные требования</b></p>
-      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>Около 1 ГБ на диске для одной модели</li><li>Около 2 ГБ для обеих с кэшем Core ML</li><li>Для разделения голосов при первом звонке загрузится ещё около 235 МБ</li></ul>
+      <ul><li>macOS 15 или новее</li><li>Apple Silicon (M-серия)</li><li>TinyASR входит в приложение</li><li>Для Whisper и GigaAM вместе нужно ещё около 2 ГБ с учётом кэша Core ML</li><li>Для разделения голосов при первом звонке загрузится ещё около 235 МБ</li></ul>
       <p>Приложение бесплатное. Если оно вам пригодилось — <a href="https://pay.cloudtips.ru/p/e2a1bf31" target="_blank" rel="noopener">купите разработчику кофе</a>.</p>
     </div>
   </div>
-  <div class="fine"><span>© 2026 Nota. Личный проект, распространяется как есть.</span><span>Swift 6.2 · whisper.cpp · Core ML</span></div>
+  <div class="fine"><span>© 2026 Nota. Личный проект, распространяется как есть.</span><span>Swift · TinyASR · whisper.cpp · Core ML</span></div>
 </div></footer>
 
 <script src="js/avatar.js?v=95da4591"></script>

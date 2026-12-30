@@ -79,15 +79,16 @@ canvas.av{width:115px;height:140px;display:block}
 
 /* модели */
 #models{scroll-margin-top:94px;padding-top:0}
-.engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.engines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .engines article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,40px);border-radius:30px;background:var(--f-mint)}
-.engines article+article{background:var(--f-violet)}
+.engines article:first-child{background:var(--f-amber)}
+.engines article:last-child{background:var(--f-violet)}
 .engine-meta{font-size:14px;font-weight:600;color:var(--soft)}
 .engines h3{margin:16px 0 12px;font:400 clamp(22px,2.4vw,32px)/1.2 var(--display)}
 .timing{margin-top:auto;padding-top:26px;font:500 19px/1.1 var(--mono)}
 .timing strong{font:400 clamp(40px,5vw,68px)/1 var(--display)}
 .benchmark{max-width:90ch;margin-top:20px;font-size:15px;color:var(--soft)}
-@media(max-width:760px){.engines{grid-template-columns:1fr;gap:14px}}
+@media(max-width:940px){.engines{grid-template-columns:1fr;gap:14px}}
 
 /* звонки */
 #calls{background:var(--f-violet);padding-block:clamp(88px,10vh,120px)}
@@ -148,7 +149,11 @@ dialog{border:0;padding:0;background:none;max-width:min(94vw,1100px);max-height:
 dialog::backdrop{background:rgba(20,22,34,.78)}
 dialog img{max-height:84vh;border-radius:14px;margin:0 auto}
 dialog p{color:#fff;text-align:center;margin-top:12px;font-size:15px}
-@media(max-width:820px){.cols{grid-template-columns:repeat(2,1fr)}.cols div:last-child{display:none}}
+@media(max-width:820px){
+  .cols{display:block;height:auto;padding:12px;mask-image:none;-webkit-mask-image:none}
+  .cols div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:none!important;align-items:center}
+  .cols div+div{display:none}
+}
 
 /* аватар */
 .av-grid{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:clamp(28px,5vw,70px);margin-top:54px;align-items:start}
